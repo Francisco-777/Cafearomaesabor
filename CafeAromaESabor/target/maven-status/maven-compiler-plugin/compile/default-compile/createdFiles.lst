@@ -1,0 +1,16 @@
+com\cafearomaesabor\repository\UsuarioRepository.class
+com\cafearomaesabor\CafeAromaESaborApplication.class
+com\cafearomaesabor\repository\MovimentacaoEstoqueRepository.class
+com\cafearomaesabor\CafeAromaESabor\Controller\PrincipalController.class
+com\cafearomaesabor\CafeAromaESabor\Controller\RelatoriosController.class
+com\cafearomaesabor\CafeAromaESabor\config\SecurityConfig.class
+com\cafearomaesabor\CafeAromaESabor\Controller\loginController.class
+com\cafearomaesabor\model\MovimentacaoEstoque.class
+com\cafearomaesabor\model\Funcionario.class
+com\cafearomaesabor\model\Usuario.class
+com\cafearomaesabor\repository\FuncionarioRepository.class
+com\cafearomaesabor\CafeAromaESabor\Controller\FuncionariosController.class
+com\cafearomaesabor\CafeAromaESabor\Controller\EstoqueController.class
+com\cafearomaesabor\model\Produto.class
+com\cafearomaesabor\CafeAromaESabor\Controller\ProdutosController.class
+com\cafearomaesabor\repository\ProdutoRepository.class

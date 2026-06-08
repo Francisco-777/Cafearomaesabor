@@ -1,0 +1,309 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background-color: #0d0d0d;
+    color: white;
+}
+
+/* LOGIN */
+
+.login-container{
+    width: 350px;
+    margin: 100px auto;
+    background-color: #111;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid #00ff88;
+    text-align: center;
+}
+
+.login-container h1{
+    margin-bottom: 25px;
+    color: #00ff88;
+}
+
+.login-container input{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1c1c1c;
+    color: white;
+}
+
+.login-container button{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #00cc66;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-container button:hover{
+    background-color: #00ff88;
+}
+
+.erro{
+    color: red;
+    margin-top: 10px;
+}
+
+/* HEADER */
+
+header{
+    background-color: #111;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00ff88;
+}
+
+header h1{
+    color: #00ff88;
+}
+
+header button{
+    padding: 10px 15px;
+    background-color: #00cc66;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+header button:hover{
+    background-color: #00ff88;
+}
+
+/* HOME */
+
+.menu-principal{
+    text-align: center;
+    margin-top: 100px;
+}
+
+.boas-vindas h2{
+    color: #00ff88;
+    margin-bottom: 10px;
+}
+
+.botoes-menu{
+    margin-top: 40px;
+}
+
+.botoes-menu button{
+    width: 250px;
+    padding: 15px;
+    margin: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #00cc66;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botoes-menu button:hover{
+    background-color: #00ff88;
+}
+
+/* FORMULÁRIOS */
+
+.container{
+    padding: 30px;
+}
+
+.formulario{
+    background-color: #111;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #00ff88;
+    margin-bottom: 30px;
+}
+
+.formulario h2{
+    margin-bottom: 20px;
+    color: #00ff88;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: #1c1c1c;
+    border: none;
+    border-radius: 5px;
+    color: white;
+}
+
+textarea{
+    resize: none;
+    height: 100px;
+}
+
+.botoes-form{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.botoes-form button,
+.formulario button{
+    padding: 12px 20px;
+    background-color: #00cc66;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.botoes-form button:hover,
+.formulario button:hover{
+    background-color: #00ff88;
+}
+
+/* BUSCA */
+
+.busca input{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #1c1c1c;
+    border: none;
+    border-radius: 5px;
+    color: white;
+}
+
+/* TABELAS */
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #111;
+}
+
+table th{
+    background-color: #00cc66;
+    padding: 15px;
+}
+
+table td{
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    text-align: center;
+}
+
+table button{
+    padding: 8px 12px;
+    margin: 2px;
+    border: none;
+    border-radius: 5px;
+    background-color: #00cc66;
+    color: white;
+    cursor: pointer;
+}
+
+table button:hover{
+    background-color: #00ff88;
+}
+
+
+
+
+.bg-login{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.bg-principal{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.bg-produtos{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1511920170033-f8396924c348');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.bg-estoque{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1521017432531-fbd92d768814');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+
+.bg-login{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-principal{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-produtos{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1511920170033-f8396924c348');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-estoque{
+    background-image:
+    linear-gradient(rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1521017432531-fbd92d768814');
+
+    background-size: cover;
+    background-position: center;
+}

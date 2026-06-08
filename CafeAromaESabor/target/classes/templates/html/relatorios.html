@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-estoque">
+
+    <header>
+
+        <h1>Relatórios de Vendas</h1>
+
+        <div class="usuario">
+            <span>Usuário: <span sec:authentication="name"></span></span>
+
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Logout</button>
+            </form>
+
+            <a th:href="@{/principal}" style="display:inline">
+                <button>Voltar</button>
+            </a>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="formulario">
+
+            <h2>Resumo Diário</h2>
+
+            <p><strong>Total de Cafés Vendidos:</strong> 120</p>
+
+            <p><strong>Total de Pedidos:</strong> 85</p>
+
+            <p><strong>Lucro Diário:</strong> R$ 1.250,00</p>
+
+            <p><strong>Produto Mais Vendido:</strong> Cappuccino</p>
+
+            <p><strong>Data:</strong> 11/05/2026</p>
+
+        </section>
+
+        <section class="tabela">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Produto</th>
+                        <th>Quantidade Vendida</th>
+                        <th>Valor Total</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Cappuccino</td>
+                        <td>40</td>
+                        <td>R$ 600,00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Café Expresso</td>
+                        <td>35</td>
+                        <td>R$ 350,00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pão de Queijo</td>
+                        <td>45</td>
+                        <td>R$ 300,00</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

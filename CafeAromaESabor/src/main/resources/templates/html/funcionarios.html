@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionários - Café Aroma e Sabor</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #6B4423;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: #6B4423;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background-color: #5a3a1a;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-section h1 {
+            color: #6B4423;
+            font-size: 1.8em;
+        }
+
+        .btn-adicionar {
+            background-color: #6B4423;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+
+        .btn-adicionar:hover {
+            background-color: #5a3a1a;
+        }
+
+        .search-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-section form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-section input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .search-section button {
+            padding: 10px 20px;
+            background-color: #6B4423;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-section button:hover {
+            background-color: #5a3a1a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-box h3 {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .number {
+            color: #6B4423;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .mensagem {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .mensagem.sucesso {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .mensagem.erro {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .table-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background-color: #6B4423;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: opacity 0.3s;
+        }
+
+        .btn-editar {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-editar:hover {
+            opacity: 0.9;
+        }
+
+        .btn-deletar {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-deletar:hover {
+            opacity: 0.9;
+        }
+
+        .btn-toggle {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-toggle:hover {
+            opacity: 0.9;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5em;
+            color: #6B4423;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #6B4423;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #6B4423;
+            box-shadow: 0 0 4px rgba(107, 68, 35, 0.2);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: opacity 0.3s;
+        }
+
+        .btn-salvar {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-salvar:hover {
+            opacity: 0.9;
+        }
+
+        .btn-cancelar {
+            background-color: #999;
+            color: white;
+        }
+
+        .btn-cancelar:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-section form {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            table th, table td {
+                padding: 10px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>☕ Café Aroma e Sabor - Gestão de Funcionários</h1>
+</header>
+
+<div class="container">
+
+    <a href="#" th:href="@{/principal}" class="btn-voltar">← Voltar ao Menu</a>
+
+    <div th:if="${mensagem}" th:class="'mensagem ' + ${tipo}">
+        <span th:text="${mensagem}"></span>
+    </div>
+
+    <div class="header-section">
+        <h1>👥 Funcionários</h1>
+        <button class="btn-adicionar" onclick="abrirModalAdicionar()">+ Adicionar Funcionário</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>Total de Funcionários</h3>
+            <div class="number" th:text="${#lists.size(funcionarios)} ?: '0'"></div>
+        </div>
+        <div class="stat-box">
+            <h3>Funcionários Ativos</h3>
+            <div class="number" th:text="${totalAtivos} ?: '0'"></div>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <form th:action="@{/funcionarios/pesquisar}" method="get">
+            <input type="text" name="nome" placeholder="Buscar por nome..." value="">
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+
+    <div th:if="${#lists.isEmpty(funcionarios)}" class="vazio">
+        <p>📋 Nenhum funcionário cadastrado ainda.</p>
+        <p>Clique no botão "+ Adicionar Funcionário" para começar.</p>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(funcionarios)}" class="table-section">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Cargo</th>
+                    <th>Email</th>
+                    <th>Salário</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="funcionario : ${funcionarios}">
+                    <td th:text="${funcionario.id}"></td>
+                    <td th:text="${funcionario.nome}"></td>
+                    <td th:text="${funcionario.cpf}"></td>
+                    <td th:text="${funcionario.cargo}"></td>
+                    <td th:text="${funcionario.email}"></td>
+                    <td th:text="'R$ ' + ${#numbers.formatDecimal(funcionario.salario, 1, 'DEFAULT', 2, 'DEFAULT')}"></td>
+                    <td>
+                        <span th:if="${funcionario.ativo}" class="status-active">Ativo</span>
+                        <span th:if="!${funcionario.ativo}" class="status-inactive">Inativo</span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <button class="btn-action btn-editar" th:onclick="'abrirModalEditar(' + ${funcionario.id} + ')'">Editar</button>
+                            <button class="btn-action btn-toggle"
+                                    th:onclick="'alterarStatus(' + ${funcionario.id} + ', ' + ${!funcionario.ativo} + ')'">
+                                <span th:if="${funcionario.ativo}">Desativar</span>
+                                <span th:if="!${funcionario.ativo}">Ativar</span>
+                            </button>
+                            <button class="btn-action btn-deletar" th:onclick="'deletarFuncionario(' + ${funcionario.id} + ')'">Deletar</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Modal para Adicionar/Editar Funcionário -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header" id="modalTitle">Adicionar Funcionário</div>
+        <form id="form" th:action="@{/funcionarios/cadastrar}" method="post">
+            <input type="hidden" id="metodoForm" th:name="metodo" value="cadastrar">
+            <input type="hidden" id="idFuncionario" th:name="id" value="">
+
+            <div class="form-group">
+                <label for="nome">Nome *</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cpf">CPF *</label>
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="text" id="telefone" name="telefone" placeholder="(00) 0000-0000">
+            </div>
+
+            <div class="form-group">
+                <label for="cargo">Cargo *</label>
+                <select id="cargo" name="cargo" required>
+                    <option value="">Selecione um cargo...</option>
+                    <option value="Gerente">Gerente</option>
+                    <option value="Barista">Barista</option>
+                    <option value="Atendente">Atendente</option>
+                    <option value="Cozinheiro">Cozinheiro</option>
+                    <option value="Limpeza">Limpeza</option>
+                    <option value="Entregador">Entregador</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="salario">Salário *</label>
+                <input type="number" id="salario" name="salario" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dataContratacao">Data de Contratação *</label>
+                <input type="date" id="dataContratacao" name="dataContratacao" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dataNascimento">Data de Nascimento</label>
+                <input type="date" id="dataNascimento" name="dataNascimento">
+            </div>
+
+            <div class="form-group">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco">
+            </div>
+
+            <div class="form-group">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" name="bairro">
+            </div>
+
+            <div class="form-group">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" name="cidade">
+            </div>
+
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                <input type="text" id="estado" name="estado" maxlength="2">
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+                <button type="submit" class="btn-salvar">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Café Aroma e Sabor - Sistema de Gestão</p>
+</footer>
+
+<script>
+    function abrirModalAdicionar() {
+        document.getElementById('modalTitle').textContent = 'Adicionar Funcionário';
+        document.getElementById('form').action = '/funcionarios/cadastrar';
+        document.getElementById('form').reset();
+        document.getElementById('idFuncionario').value = '';
+        document.getElementById('modal').classList.add('active');
+    }
+
+    function abrirModalEditar(id) {
+        alert('Funcionalidade de edição em desenvolvimento');
+        // Será implementado para carregar dados do funcionário
+    }
+
+    function fecharModal() {
+        document.getElementById('modal').classList.remove('active');
+    }
+
+    function deletarFuncionario(id) {
+        if (confirm('Tem certeza que deseja deletar este funcionário?')) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/funcionarios/deletar';
+            form.innerHTML = '<input type="hidden" name="id" value="' + id + '">';
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    function alterarStatus(id, novoStatus) {
+        const statusMsg = novoStatus ? 'ativar' : 'desativar';
+        if (confirm('Tem certeza que deseja ' + statusMsg + ' este funcionário?')) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/funcionarios/alterarStatus';
+            form.innerHTML = '<input type="hidden" name="id" value="' + id + '">' +
+                           '<input type="hidden" name="ativo" value="' + novoStatus + '">';
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    // Fechar modal ao clicar fora dele
+    document.getElementById('modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            fecharModal();
+        }
+    });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-login">
+
+    <div class="login-container">
+
+        <h1>StockControl</h1>
+
+        <form th:action="@{/login}" method="post">
+
+            <!-- include CSRF token so Spring Security accepts the POST -->
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+            <!-- Spring Security expects 'username' and 'password' parameter names -->
+            <input type="text" id="username" name="username" placeholder="Usuário" required />
+
+            <input type="password" id="password" name="password" placeholder="Senha" required />
+
+            <button type="submit">Entrar</button>
+
+            <!-- show error messages when Spring Security redirects with ?error or ?logout -->
+            <p class="erro" th:if="${param.error}">Usuário ou senha inválidos</p>
+            <p class="info" th:if="${param.logout}">Você foi desconectado com sucesso</p>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

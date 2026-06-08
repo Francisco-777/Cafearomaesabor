@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <body class="bg-login"></body>
+    <title>Cadastro de Produtos</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+
+        <h1>Cadastro de Produtos</h1>
+
+        <div class="usuario">
+            <span>Usuário: <span sec:authentication="name"></span></span>
+
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Logout</button>
+            </form>
+
+            <a th:href="@{/principal}" style="display:inline">
+                <button>Voltar</button>
+            </a>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="formulario">
+
+            <h2>Novo Produto</h2>
+
+            <div th:if="${mensagem}" style="color: green; margin-bottom: 20px;">
+                <p th:text="${mensagem}"></p>
+            </div>
+
+            <form th:action="@{/produtos/cadastrar}" method="post">
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <input type="text" name="codigo" placeholder="Código do produto" required>
+
+                <input type="text" name="nome" placeholder="Nome do produto" required>
+
+                <textarea name="descricao" placeholder="Descrição" required></textarea>
+
+                <input type="number" name="estoqueMinimo" placeholder="Estoque mínimo" required>
+
+                <input type="text" name="lote" placeholder="Lote" required>
+
+                <input type="date" name="validade" required>
+
+                <input type="number" name="quantidade" placeholder="Quantidade" required>
+
+                <div class="botoes-form">
+
+                    <button type="submit">Cadastrar</button>
+
+                    <button type="button" onclick="alert('Função de atualizar em desenvolvimento')">Atualizar</button>
+
+                    <button type="button" onclick="alert('Função de excluir em desenvolvimento')">Excluir</button>
+
+                    <button type="reset">Limpar</button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="busca">
+
+            <form th:action="@{/produtos/pesquisar}" method="get" style="display: flex; gap: 10px;">
+
+                <input type="text" name="nome" placeholder="Pesquisar produto pelo nome" required>
+
+                <button type="submit">Pesquisar</button>
+
+            </form>
+
+        </section>
+
+        <section class="tabela">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>Lote</th>
+                        <th>Quantidade</th>
+                        <th>Estoque Mínimo</th>
+                        <th>Validade</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="produto : ${produtos}">
+                        <td th:text="${produto.codigo}">Código</td>
+                        <td th:text="${produto.nome}">Nome</td>
+                        <td th:text="${produto.lote}">Lote</td>
+                        <td th:text="${produto.quantidade}">Quantidade</td>
+                        <td th:text="${produto.estoqueMinimo}">Estoque Mínimo</td>
+                        <td th:text="${#temporals.format(produto.validade, 'dd/MM/yyyy')}">Validade</td>
+
+                        <td>
+                            <button type="button" onclick="alert('Função de editar em desenvolvimento')">Editar</button>
+                            <form th:action="@{/produtos/excluir}" method="post" style="display:inline">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <input type="hidden" name="id" th:value="${produto.id}">
+                                <button type="submit" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${produtos.isEmpty()}">
+                        <td colspan="7" style="text-align: center; padding: 20px;">Nenhum produto cadastrado</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

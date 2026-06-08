@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-principal">
+
+    <header>
+
+        <h1>StockControl Cafeteria</h1>
+
+        <div class="usuario">
+
+            <!-- show logged-in username using Thymeleaf Spring Security extras -->
+            <span>Usuário: <span sec:authentication="name"></span></span>
+
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Logout</button>
+            </form>
+
+        </div>
+
+    </header>
+
+    <main class="menu-principal">
+
+        <div class="boas-vindas">
+
+            <h2>Bem-vindo ao Sistema da Cafeteria</h2>
+
+            <p>Escolha uma das opções abaixo:</p>
+
+        </div>
+
+        <div class="botoes-menu">
+
+            <a th:href="@{/produtos}">
+                <button>Cadastro de Produtos</button>
+            </a>
+
+            <a th:href="@{/estoque}">
+                <button>Gestão de Estoque</button>
+            </a>
+
+            <a th:href="@{/funcionarios}">
+                <button>Funcionários</button>
+            </a>
+
+            <a th:href="@{/relatorios}">
+                <button>Relatórios</button>
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
